@@ -2,6 +2,7 @@ import { forecasting } from "./forecasting";
 import { defectSegmentation } from "./defectSegmentation";
 import { anomalyDetection } from "./anomalyDetection";
 import { visionseg } from "./visionseg";
+import { cohortLens } from "./cohortlens";
 
 export type Project = {
   slug: string;
@@ -11,6 +12,7 @@ export type Project = {
   category: string;
 };
 export const projects: Project[] = [
+  cohortLens,
   {
     slug: "logiq-ai-agent",
     title: "LogIQ — Role-Aware AI Log Intelligence",

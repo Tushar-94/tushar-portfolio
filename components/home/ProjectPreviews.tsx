@@ -2,6 +2,19 @@ import Link from "next/link";
 import { forecastChannels, forecastTotal } from "@/data/forecasting";
 import { AnomalyPreview } from "./AnomalyPreview";
 import styles from "./Home.module.css";
+import cohortStyles from "@/components/case-study/cohortlens/CohortLens.module.css";
+
+function ClinicalPreview() {
+  return <figure className={cohortStyles.homePreview}>
+    <Link href="/projects/clinical-cohort-ai-agent" className={cohortStyles.homePreviewLink} aria-label="Explore CohortLens case study" />
+    <div className={cohortStyles.homePreviewTop}><span>CLINICAL RESEARCH / COHORTLENS</span><span>RIS + PACS</span></div>
+    <div className={cohortStyles.homePreviewQuery}>“Adults with active malignancy and CT slices ≤3 mm.”</div>
+    <div className={cohortStyles.homePreviewSources}><div><strong>RIS</strong><span>Reports &amp; laboratories</span></div><div><strong>PACS</strong><span>DICOM imaging evidence</span></div></div>
+    <div className={cohortStyles.homePreviewMerge} aria-hidden="true" /><div className={cohortStyles.connector} aria-hidden="true" />
+    <div className={cohortStyles.homePreviewResult}>One auditable research cohort<span>Local screening · Clinical verification · Sources</span></div>
+    <figcaption className={cohortStyles.homePreviewCaption}>Connecting the clinical question to its evidence.</figcaption>
+  </figure>;
+}
 
 function RetrievalPreview() {
   return (
@@ -44,6 +57,7 @@ function ForecastPreview() {
 }
 
 export function ProjectPreview({ slug }: { slug: string }) {
+  if (slug === "clinical-cohort-ai-agent") return <ClinicalPreview />;
   if (slug === "industrial-knowledge-copilot") return <RetrievalPreview />;
   if (slug === "industrial-vision-anomaly-detection") return <AnomalyPreview />;
   return <ForecastPreview />;

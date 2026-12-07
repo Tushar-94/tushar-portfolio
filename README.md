@@ -77,9 +77,9 @@ base for local social-image previews.
 ### Published routes and sharing
 
 The canonical writing index is `/writing`; `/blog` permanently redirects there.
-Published article URLs remain `/blog/[slug]`. The sitemap derives six case-study
+Published article URLs remain `/blog/[slug]`. The sitemap derives seven case-study
 URLs from `caseStudies` and published article URLs from `blogPosts`, alongside
-`/`, `/about`, `/projects`, and `/writing` (currently 12 URLs). Drafts in `articles`
+`/`, `/about`, `/projects`, and `/writing` (currently 13 URLs). Drafts in `articles`
 are excluded. Experience and Contact remain homepage anchors, not separate routes.
 
 `/og` serves the shared 1200 × 630 PNG generated with Next.js `ImageResponse` and
