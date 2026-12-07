@@ -4,7 +4,17 @@ import { forecasting } from "./forecasting";
 import { defectSegmentation } from "./defectSegmentation";
 import { anomalyDetection } from "./anomalyDetection";
 import { visionseg } from "./visionseg";
+import { cohortLens } from "./cohortlens";
 export const caseStudies: CaseStudy[] = [
+  {
+    slug: cohortLens.slug,
+    title: cohortLens.title,
+    category: cohortLens.category,
+    summary: cohortLens.summary,
+    technologies: cohortLens.technologies,
+    githubUrl: cohortLens.githubUrl,
+    sections: [],
+  },
   {
     slug: defectSegmentation.slug,
     title: defectSegmentation.title,
