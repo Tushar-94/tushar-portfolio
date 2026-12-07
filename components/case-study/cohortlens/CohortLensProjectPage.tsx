@@ -7,7 +7,6 @@ import { Tag } from "@/components/ui/Tag";
 import { CaseStudySection } from "@/components/case-study/CaseStudySection";
 import { cohortHighlights, cohortLens, cohortStack, cohortWorkflow } from "@/data/cohortlens";
 import { CohortArchitecture } from "./CohortArchitecture";
-import { CohortScreenshots } from "./CohortScreenshots";
 import { CohortDemo } from "./CohortDemo";
 import styles from "./CohortLens.module.css";
 
@@ -70,8 +69,6 @@ export function CohortLensProjectPage() {
           <div id="workbench" className="scroll-mt-24">
             <CaseStudySection number="02" title="Inside the workbench">
               <CohortDemo />
-              <div className={styles.galleryIntro}><p className={styles.eyebrow}>Explore the interface</p><p className={styles.lead}>The result is a starting point for investigation. The evidence stays in view.</p></div>
-              <CohortScreenshots />
             </CaseStudySection>
           </div>
 
