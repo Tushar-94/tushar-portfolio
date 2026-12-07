@@ -58,7 +58,7 @@ export const rootMetadata: Metadata = {
 
 // Short SEO summaries of existing case-study content; the project registries stay unchanged.
 const projectDescriptions: Record<string, string> = {
-  "clinical-cohort-ai-agent": "CohortLens connects RIS reports and PACS imaging for evidence-linked clinical research, with local MedGemma verification, privacy controls, and measured prototype workflows.",
+  "clinical-cohort-ai-agent": "CohortLens connects reports, laboratory records, and DICOM imaging for evidence-backed clinical research, with privacy-aware processing and What-If exploration.",
   "industrial-knowledge-copilot": "Query-aware hybrid retrieval across synthetic industrial documents, with Qdrant search, source traceability, and development-benchmark evaluation.",
   "industrial-vision-anomaly-detection": "Reference-based visual anomaly detection with DINOv2, ROI investigation, score analysis, and threshold calibration for industrial inspection.",
   "forecasting-decision-intelligence": "Hotel room-night demand forecasting from reservation data, with channel-level baselines, rolling-origin backtesting, and planning scenarios.",

@@ -8,9 +8,10 @@ import { SystemVisual } from "./SystemVisual";
 import { ProjectPreview } from "./ProjectPreviews";
 import { EngineeringSequence } from "./EngineeringSequence";
 import { Reveal } from "./Reveal";
+import { CohortLensHomeCard } from "@/components/case-study/cohortlens/CohortLensHomeCard";
 import styles from "./Home.module.css";
 
-const featuredSlugs = ["clinical-cohort-ai-agent", "industrial-knowledge-copilot", "industrial-vision-anomaly-detection", "forecasting-decision-intelligence"];
+const featuredSlugs = ["industrial-knowledge-copilot", "industrial-vision-anomaly-detection", "forecasting-decision-intelligence"];
 const secondarySlugs = ["logiq-ai-agent", "industrial-defect-detection-segmentation", "visionseg"];
 const expertise = [
   { title: "Applied AI & Intelligent Systems", description: "RAG systems, LLM applications, agentic workflows, and intelligent automation.", keywords: ["Retrieval", "Reasoning", "Automation"], symbol: "systems" },
@@ -92,12 +93,13 @@ export function HomePage() {
                 </article>
               </Reveal>;
             })}</div>
+            <Reveal><CohortLensHomeCard /></Reveal>
             <Reveal>
               <div className={styles.moreWorkHeading}><h3>More explorations.</h3><Link href="/projects" className={styles.textLink}>View All Projects <Arrow /></Link></div>
               <div className={styles.secondaryGrid}>{secondarySlugs.map((slug, index) => {
                 const project = projects.find((item) => item.slug === slug)!;
                 return <Link key={slug} href={`/projects/${slug}`} className={styles.secondaryProject} aria-labelledby={`secondary-${slug}`}>
-                  <div className={styles.cardTop}><span className={styles.eyebrow}>{String(index + featuredSlugs.length + 1).padStart(2, "0")}</span><Arrow diagonal /></div>
+                  <div className={styles.cardTop}><span className={styles.eyebrow}>{String(index + featuredSlugs.length + 2).padStart(2, "0")}</span><Arrow diagonal /></div>
                   <span className={styles.secondaryCategory}>{project.category}</span><h4 id={`secondary-${slug}`}>{project.title}</h4><p>{project.description}</p><span className={styles.secondaryTags}>{project.technologies.slice(0, 3).join(" / ")}</span>
                 </Link>;
               })}</div>

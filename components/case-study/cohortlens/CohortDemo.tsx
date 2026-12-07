@@ -1,29 +1,55 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { cohortLens } from "@/data/cohortlens";
+import { useEffect, useRef } from "react";
 import styles from "./CohortLens.module.css";
+
+const demoUrl = "/projects/cohortlens/demo.mp4";
+
+function loadDemo(video: HTMLVideoElement) {
+  if (!video.hasAttribute("src")) video.src = demoUrl;
+}
 
 export function CohortDemo() {
   const video = useRef<HTMLVideoElement>(null);
-  const [started, setStarted] = useState(false);
-  const [error, setError] = useState(false);
-  async function play() {
-    setStarted(true);
-    try { await video.current?.play(); } catch { setError(true); }
-  }
-  return <figure>
-    <div className={styles.videoFrame}>
-      <video ref={video} controls={started} playsInline preload="none" poster="/projects/cohortlens/demo-poster.jpg" aria-label="CohortLens product demonstration" aria-describedby="cohort-demo-description" onPlay={() => setStarted(true)} onError={() => setError(true)}>
-        <source src="/projects/cohortlens/demo.mp4" type="video/mp4" />
-        Your browser does not support this video. <a href={cohortLens.videoUrl}>Watch the demo on Google Drive</a>.
-      </video>
-      {!started && <button type="button" className={styles.playButton} onClick={play} aria-label="Play CohortLens product demo">
-        <span className={styles.playCircle}><svg width="22" height="24" viewBox="0 0 22 24" fill="none" aria-hidden="true"><path d="M5 3 19 12 5 21V3Z" fill="currentColor" /></svg></span>
-        <span className={styles.playLabel}><span>See CohortLens in action</span><small>01:00 / Product walkthrough</small></span>
-      </button>}
-    </div>
-    <figcaption className={styles.videoCaption}><p id="cohort-demo-description">A walkthrough of the clinical research workbench.</p><a className={styles.textLink} href={cohortLens.videoUrl} target="_blank" rel="noopener noreferrer">Open original video<span className="sr-only"> on Google Drive (opens in a new tab)</span></a></figcaption>
-    {error && <p className={styles.note} role="status">Playback could not start automatically. Use the video controls or open the original video above.</p>}
+
+  useEffect(() => {
+    const element = video.current;
+    if (!element) return;
+    if (!("IntersectionObserver" in window)) {
+      loadDemo(element);
+      return;
+    }
+    // Keep the MP4 out of the initial page load; attach it as the workbench approaches.
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        loadDemo(element);
+        observer.disconnect();
+      }
+    }, { rootMargin: "200px" });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  return <figure className={styles.demo} aria-labelledby="cohort-demo-title">
+    <div className={styles.demoHeading}><h3 id="cohort-demo-title">CohortLens in action</h3><span className={styles.eyebrow}>Application demo / 1 min</span></div>
+    <video
+      ref={video}
+      poster="/cohortlens/simulator.webp"
+      controls
+      preload="metadata"
+      playsInline
+      width={1280}
+      height={720}
+      aria-labelledby="cohort-demo-title"
+      aria-describedby="cohort-demo-caption"
+      onFocus={event => loadDemo(event.currentTarget)}
+      className={styles.demoVideo}
+    >
+      Your browser does not support embedded video. <a href={demoUrl}>Open the CohortLens demonstration.</a>
+    </video>
+    <figcaption id="cohort-demo-caption" className={styles.screenCaption}>
+      <span>Follow a research question through criteria, evidence review, imaging, and What-If exploration.</span>
+      <a href={demoUrl} target="_blank" rel="noopener noreferrer">Open video ↗<span className="sr-only"> (opens in a new tab)</span></a>
+    </figcaption>
   </figure>;
 }

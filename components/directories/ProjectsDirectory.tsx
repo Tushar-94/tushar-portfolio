@@ -7,7 +7,7 @@ import { ProjectIndex } from "./ProjectIndex";
 
 // Directory summaries use only capabilities documented in the existing projects.
 const entries = [
-  { slug: "clinical-cohort-ai-agent", descriptor: "Clinical Research · RIS / PACS · Local Medical AI" },
+  { slug: "clinical-cohort-ai-agent", descriptor: "Clinical AI · What-If Simulation · DICOMweb · Local MedGemma" },
   { slug: "industrial-knowledge-copilot", descriptor: "Enterprise RAG · Hybrid Retrieval · Qdrant" },
   { slug: "industrial-vision-anomaly-detection", descriptor: "DINOv2 · Few-Shot Learning · Anomaly Detection" },
   { slug: "forecasting-decision-intelligence", descriptor: "Time Series · Forecasting · Model Evaluation" },
