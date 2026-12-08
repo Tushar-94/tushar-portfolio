@@ -82,6 +82,7 @@
 .projectContent h3 { margin-top: 20px; font-size: clamp(27px,3vw,38px); font-weight: 500; letter-spacing: -.045em; line-height: 1.16; text-wrap: balance; }
 .projectContent h3 a { transition: color .2s; }.projectContent h3 a:hover { color: var(--muted); }
 .projectContent > p { margin-top: 20px; font-size: 14px; line-height: 1.85; color: var(--muted); }
+.projectContent > .projectRecognition { margin-top: 16px; font: 10px/1.8 var(--font-geist-mono),monospace; }
 .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 22px !important; }
 .tags li { border: 1px solid #dededb; border-radius: 100px; padding: 5px 10px; font-size: 10px; line-height: 1.5; color: #595956; }
 .caseLink { margin-top: 22px; min-height: 44px; padding: 9px 0; border-bottom: 1px solid #aaa; gap: 30px; transition: border-color .2s, color .2s; }
@@ -95,6 +96,7 @@
 .linkedPreview .previewTop > span:last-child { transition: opacity .2s; }.linkedPreview:is(:hover,:focus-within) .previewTop > span:last-child { opacity: 0; }
 .previewTop { display: flex; align-items: center; justify-content: space-between; gap: 12px; font: 9px/1.6 var(--font-geist-mono), monospace; letter-spacing: .04em; color: #666663; }
 .previewTop > span:last-child { color: #777770; }
+.applicationScreenshot { display: block; width: 100%; height: auto; margin: 22px 0; border: 1px solid #d9d9d5; border-radius: 6px; }
 .previewCaption { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid #d9d9d5; padding-top: 14px; font-size: 9px; line-height: 1.8; color: #656560; }
 .previewCaption > span:last-child { font-family: var(--font-geist-mono),monospace; font-size: 8px; }
 .retrievalDiagram { max-width: 365px; margin: 26px auto 25px; }
@@ -133,6 +135,19 @@
 .secondaryProject { display: flex; flex-direction: column; border: 1px solid #dcdcd8; border-radius: 12px; background: #fafaf9; padding: 20px; min-width: 0; transition: border-color .2s, background-color .2s; }.secondaryProject:is(:hover,:focus-visible) { border-color: #aaa; background: #fff; }.secondaryProject .cardTop > svg { width: 16px; transition: transform .2s; }.secondaryProject:is(:hover,:focus-visible) .cardTop > svg { transform: translate(2px,-2px); }
 .secondaryCategory { font: 10px/1.7 var(--font-geist-mono),monospace; color: var(--muted); margin-top: 18px; }.secondaryProject h4 { margin-top: 9px; font-size: 20px; font-weight: 500; line-height: 1.3; letter-spacing: -.035em; text-wrap: balance; }
 .secondaryProject > p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin-top: 12px; margin-bottom: 18px; color: var(--muted); font-size: 12px; line-height: 1.8; }.secondaryTags { display: block; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border); font: 9px/1.8 var(--font-geist-mono),monospace; color: var(--muted); }
+.hackathonList { display: grid; gap: 14px; }
+.hackathonCard { display: grid; grid-template-columns: 56px minmax(0,250px) minmax(0,1fr) auto; align-items: center; gap: 28px; padding: 26px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); transition: border-color .2s, background-color .2s; }
+.hackathonCard:is(:hover,:focus-visible) { border-color: #aaa; background: #f5f5f3; }
+.eventSymbol { display: block; width: 56px; height: 56px; color: #555; }
+.hackathonIdentity { min-width: 0; }
+.hackathonIdentity h3 { font-size: 18px; font-weight: 500; letter-spacing: -.025em; line-height: 1.45; text-wrap: balance; }
+.hackathonProject { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 12px; font: 11px/1.7 var(--font-geist-mono),monospace; color: var(--muted); }
+.hackathonRecognition { border: 1px solid #d4d4d0; border-radius: 4px; padding: 2px 6px; font-size: 9px; letter-spacing: .06em; color: var(--foreground); }
+.hackathonDescription { font-size: 13px; line-height: 1.85; color: var(--muted); }
+.hackathonAction { display: inline-flex; align-items: center; gap: 12px; font-size: 11px; font-weight: 500; white-space: nowrap; }
+.hackathonAction svg { flex-shrink: 0; transition: transform .2s; }
+.hackathonCard:is(:hover,:focus-visible) .hackathonAction svg { transform: translate(2px,-2px); }
+.eventSymbolNote { margin-top: 18px !important; color: var(--muted); font: 9px/1.8 var(--font-geist-mono),monospace; }
 .approachSection { background: #f0f0ed; }.approachSection .sectionHeading { margin-bottom: 38px; }
 .stages { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); border-top: 1px solid #ccc; border-bottom: 1px solid #ccc; }
 .stage { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; position: relative; text-align: left; padding: 22px 22px 24px; border: none; border-right: 1px solid #d6d6d1; background: transparent; color: var(--foreground); cursor: pointer; transition: background .25s; }.stage:last-child { border-right: 0; }
@@ -162,6 +177,8 @@
   .featuredProject,.featuredProject.reversed { gap: 36px; grid-template-columns: 1fr 1fr; }.preview { padding-left: 18px; padding-right: 18px; }.projectContent > p { font-size: 13px; }.projectContent h3 { font-size: 31px; }
   .expertiseCard { padding: 20px; }.expertiseCard h3 { font-size: 19px; }.expertiseCard > p { font-size: 12px; }.keywords { font-size: 8px; gap: 6px 9px; }
   .systemVisual figcaption > span:last-child { display: none; }.experienceLayout { gap: 44px; }.inspectionControls { font-size: 9px; }.previewCaption { flex-wrap: wrap; gap: 3px 12px; }
+  .hackathonCard { grid-template-columns: 56px minmax(0,220px) minmax(0,1fr); gap: 16px 24px; }
+  .hackathonAction { grid-column: 2 / -1; }
 }
 @media (max-width: 767px) {
   .navInner { height: 68px; }.wordmark { font-size: 11px; }.desktopNavigation { display: none; }.menuButton { display: flex; flex-shrink: 0; }.mobileNavigation:not([hidden]) { position: absolute; top: 100%; left: 0; right: 0; display: flex; flex-direction: column; background: #fafafa; padding: 10px 24px 24px; border-bottom: 1px solid var(--border); box-shadow: 0 16px 22px rgb(0 0 0 / 4%); }.mobileNavigation .navLink { padding: 15px 0; font-size: 16px; border-bottom: 1px solid var(--border); }.mobileNavigation .navLink::after { display: none; }.mobileNavigation .navLink[aria-current] { font-weight: 600; }.mobileNavigation .navContact { margin-top: 18px; padding: 13px 18px; justify-content: space-between; font-size: 14px; }
@@ -189,6 +206,13 @@
   .expertiseCard h3 { margin-top: 12px; }
   .expertiseGrid { grid-auto-rows: 1fr; }
   .featuredProjects { gap: 40px; }
+  .hackathonCard { grid-template-columns: 44px minmax(0,1fr); align-items: start; gap: 18px 16px; padding: 20px; }
+  .eventSymbol { width: 44px; height: 44px; }
+  .hackathonIdentity h3 { font-size: 18px; }
+  .hackathonProject { margin-top: 10px; }
+  .hackathonDescription,.hackathonAction { grid-column: 1 / -1; }
+  .hackathonAction { padding-top: 14px; border-top: 1px solid var(--border); justify-content: space-between; font-size: 12px; }
+  .eventSymbolNote { font-size: 10px; }
   .secondaryGrid { gap: 12px; }
   .secondaryProject { padding: 20px; }
   .secondaryProject h4 { font-size: 21px; }

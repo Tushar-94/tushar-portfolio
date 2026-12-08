@@ -8,10 +8,21 @@ import { SystemVisual } from "./SystemVisual";
 import { ProjectPreview } from "./ProjectPreviews";
 import { EngineeringSequence } from "./EngineeringSequence";
 import { Reveal } from "./Reveal";
-import { CohortLensHomeCard } from "@/components/case-study/cohortlens/CohortLensHomeCard";
+import { Hackathons } from "./Hackathons";
 import styles from "./Home.module.css";
 
-const featuredSlugs = ["industrial-knowledge-copilot", "industrial-vision-anomaly-detection", "forecasting-decision-intelligence"];
+const featuredProjects: { slug: string; title?: string; category?: string; description?: string; recognition?: string }[] = [
+  {
+    slug: "clinical-cohort-ai-agent",
+    title: "CohortLens",
+    category: "Applied AI · Healthcare",
+    description: "Clinical questions become auditable cohorts. A local-first workbench brings reports, labs, and DICOM imaging together—with evidence review and a What-If Simulator that needs no LLM calls.",
+    recognition: "2nd place / MedTech & More 2026",
+  },
+  { slug: "industrial-knowledge-copilot" },
+  { slug: "industrial-vision-anomaly-detection" },
+  { slug: "forecasting-decision-intelligence" },
+];
 const secondarySlugs = ["logiq-ai-agent", "industrial-defect-detection-segmentation", "visionseg"];
 const expertise = [
   { title: "Applied AI & Intelligent Systems", description: "RAG systems, LLM applications, agentic workflows, and intelligent automation.", keywords: ["Retrieval", "Reasoning", "Automation"], symbol: "systems" },
@@ -40,7 +51,7 @@ function ExpertiseSymbol({ kind }: { kind: string }) {
 
 export function HomePage() {
   return (
-    <div className={styles.home} id="top">
+    <div className={styles.home} id="top" data-build-commit={process.env.VERCEL_GIT_COMMIT_SHA}>
       <a href="#main-content" className={styles.skipLink}>Skip to content</a>
       <HomeNavigation />
       <main id="main-content" tabIndex={-1}>
@@ -77,15 +88,16 @@ export function HomePage() {
 
         <section id="projects" className={`${styles.section} ${styles.workSection}`} aria-labelledby="work-title">
           <Container>
-            <Reveal><div className={`${styles.sectionHeading} ${styles.workHeading}`}><div><p className={styles.eyebrow}>02 / Selected Work</p><h2 id="work-title">Selected Work</h2></div><p>Intelligent systems,<br />engineered with purpose.</p></div></Reveal>
-            <div className={styles.featuredProjects}>{featuredSlugs.map((slug, index) => {
-              const project = projects.find((item) => item.slug === slug)!;
+            <Reveal><div className={`${styles.sectionHeading} ${styles.workHeading}`}><div><p className={styles.eyebrow}>02 / Selected Work</p><h2 id="work-title">Selected Work</h2></div><p>Intelligent systems, <br />engineered with purpose.</p></div></Reveal>
+            <div className={styles.featuredProjects}>{featuredProjects.map(({ slug, ...presentation }, index) => {
+              const project = { ...projects.find((item) => item.slug === slug)!, ...presentation };
               return <Reveal key={slug}>
-                <article className={`${styles.featuredProject} ${index % 2 ? styles.reversed : ""}`} aria-labelledby={`title-${slug}`}>
-                  <ProjectPreview slug={slug} />
+                <article className={`${styles.featuredProject} ${index % 2 === 0 ? styles.reversed : ""}`} aria-labelledby={`title-${slug}`}>
+                  <ProjectPreview slug={slug} number={String(index + 1).padStart(2, "0")} />
                   <div className={styles.projectContent}>
                     <div className={styles.projectMeta}><span>0{index + 1}</span><span>{project.category}</span></div>
                     <h3 id={`title-${slug}`}><Link href={`/projects/${slug}`}>{project.title}</Link></h3>
+                    {project.recognition && <p className={styles.projectRecognition}>{project.recognition}</p>}
                     <p>{project.description}</p>
                     <ul className={styles.tags} aria-label={`${project.title} technologies`}>{project.technologies.slice(0, 4).map((tag) => <li key={tag}>{tag}</li>)}</ul>
                     <Link href={`/projects/${slug}`} className={styles.caseLink}>Explore case study <Arrow /><span className="sr-only">: {project.title}</span></Link>
@@ -93,13 +105,12 @@ export function HomePage() {
                 </article>
               </Reveal>;
             })}</div>
-            <Reveal><CohortLensHomeCard /></Reveal>
             <Reveal>
               <div className={styles.moreWorkHeading}><h3>More explorations.</h3><Link href="/projects" className={styles.textLink}>View All Projects <Arrow /></Link></div>
               <div className={styles.secondaryGrid}>{secondarySlugs.map((slug, index) => {
                 const project = projects.find((item) => item.slug === slug)!;
                 return <Link key={slug} href={`/projects/${slug}`} className={styles.secondaryProject} aria-labelledby={`secondary-${slug}`}>
-                  <div className={styles.cardTop}><span className={styles.eyebrow}>{String(index + featuredSlugs.length + 2).padStart(2, "0")}</span><Arrow diagonal /></div>
+                  <div className={styles.cardTop}><span className={styles.eyebrow}>{String(index + featuredProjects.length + 1).padStart(2, "0")}</span><Arrow diagonal /></div>
                   <span className={styles.secondaryCategory}>{project.category}</span><h4 id={`secondary-${slug}`}>{project.title}</h4><p>{project.description}</p><span className={styles.secondaryTags}>{project.technologies.slice(0, 3).join(" / ")}</span>
                 </Link>;
               })}</div>
@@ -107,13 +118,15 @@ export function HomePage() {
           </Container>
         </section>
 
+        <Hackathons />
+
         <section id="approach" className={`${styles.section} ${styles.approachSection}`} aria-labelledby="approach-title">
-          <Container><Reveal><div className={styles.sectionHeading}><p className={styles.eyebrow}>03 / How I Approach Engineering</p><h2 id="approach-title">Great models are only<br className={styles.desktopBreak} /> part of great systems.</h2></div><EngineeringSequence /></Reveal></Container>
+          <Container><Reveal><div className={styles.sectionHeading}><p className={styles.eyebrow}>04 / How I Approach Engineering</p><h2 id="approach-title">Great models are only<br className={styles.desktopBreak} /> part of great systems.</h2></div><EngineeringSequence /></Reveal></Container>
         </section>
 
         <section id="experience" className={styles.section} aria-labelledby="experience-title">
           <Container><Reveal><div className={styles.experienceLayout}>
-            <div className={styles.experienceIntro}><p className={styles.eyebrow}>04 / Professional Background</p><h2 id="experience-title">Experience</h2><p>A foundation in engineering,<br />across AI, software, and data.</p><Link href="/about" className={styles.textLink}>More About Me <Arrow diagonal /></Link></div>
+            <div className={styles.experienceIntro}><p className={styles.eyebrow}>05 / Professional Background</p><h2 id="experience-title">Experience</h2><p>A foundation in engineering,<br />across AI, software, and data.</p><Link href="/about" className={styles.textLink}>More About Me <Arrow diagonal /></Link></div>
             <ol className={styles.timeline}>{experience.map((item) => <li key={`${item.company}-${item.role}`}>
               <div className={styles.timelineHeading}><h3>{item.company}</h3><span>{item.period}</span></div><p className={styles.experienceRole}>{item.role}</p>{item.location && <p className={styles.experienceLocation}>{item.location}</p>}<p className={styles.experienceSummary}>{item.summary}</p>
             </li>)}</ol>
@@ -123,7 +136,7 @@ export function HomePage() {
         <section id="writing" className={`${styles.section} ${styles.writingPreview}`} aria-labelledby="writing-preview-title">
           <Container><Reveal>
             <div className={`${styles.sectionHeading} ${styles.writingPreviewHeading}`}>
-              <div><p className={styles.eyebrow}>05 / Notes from the Field</p><h2 id="writing-preview-title">Ideas, experiments<br />&amp; engineering lessons.</h2></div>
+              <div><p className={styles.eyebrow}>06 / Notes from the Field</p><h2 id="writing-preview-title">Ideas, experiments<br />&amp; engineering lessons.</h2></div>
               <Link href="/writing" className={`${styles.textLink} ${styles.homePreviewCta}`}>Explore My Writing <Arrow /></Link>
             </div>
           </Reveal></Container>
@@ -131,7 +144,7 @@ export function HomePage() {
 
         <section id="contact" className={styles.contactSection} aria-labelledby="contact-title">
           <Container><Reveal>
-            <p className={styles.eyebrow}>06 / Start a Conversation</p><p className={styles.contactQuestion}>Have a challenging problem?</p><h2 id="contact-title">Let’s build something<br />meaningful.</h2>
+            <p className={styles.eyebrow}>07 / Start a Conversation</p><p className={styles.contactQuestion}>Have a challenging problem?</p><h2 id="contact-title">Let’s build something<br />meaningful.</h2>
             <div className={styles.contactBottom}><p>Open to conversations about applied AI, computer vision, machine learning, and engineering opportunities.</p><a href={`mailto:${profile.email}`} className={styles.contactButton}>Get in Touch <Arrow diagonal /></a></div>
             <div className={styles.contactLinks}><a href={`mailto:${profile.email}`}>{profile.email}</a><div>
               <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <Arrow diagonal /><span className="sr-only"> (opens in a new tab)</span></a><a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub <Arrow diagonal /><span className="sr-only"> (opens in a new tab)</span></a>

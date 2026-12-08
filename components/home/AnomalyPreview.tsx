@@ -4,13 +4,13 @@ import Link from "next/link";
 import { useId, useState } from "react";
 import styles from "./Home.module.css";
 
-export function AnomalyPreview() {
+export function AnomalyPreview({ number }: { number: string }) {
   const [heatmap, setHeatmap] = useState(true);
   const id = useId();
   return (
     <figure className={`${styles.preview} ${styles.anomalyPreview} ${styles.linkedPreview}`}>
       <Link className={styles.previewLink} href="/projects/industrial-vision-anomaly-detection" aria-label="Explore Industrial Visual Anomaly Detection case study"><span aria-hidden="true">↗</span></Link>
-      <div className={styles.previewTop}><span>VISION / ANOMALY INSPECTION</span><span>02</span></div>
+      <div className={styles.previewTop}><span>VISION / ANOMALY INSPECTION</span><span>{number}</span></div>
       <div className={styles.inspectionCanvas}>
         <svg viewBox="0 0 540 300" role="img" aria-label={`Synthetic machined component${heatmap ? " with an illustrative heatmap highlighting a visual deviation" : " without the heatmap overlay"}. Not actual model output.`}>
           <defs>
