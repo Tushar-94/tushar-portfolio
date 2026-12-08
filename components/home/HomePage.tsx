@@ -21,7 +21,6 @@ const featuredProjects: { slug: string; title?: string; category?: string; descr
   },
   { slug: "industrial-knowledge-copilot" },
   { slug: "industrial-vision-anomaly-detection" },
-  { slug: "forecasting-decision-intelligence" },
 ];
 const secondarySlugs = ["logiq-ai-agent", "industrial-defect-detection-segmentation", "visionseg"];
 const expertise = [
