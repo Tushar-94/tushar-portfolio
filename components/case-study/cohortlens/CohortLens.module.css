@@ -57,24 +57,6 @@
 .engineeringPair > div { border-left: 1px solid #bbb; padding-left: 18px; }
 .engineeringPair h4 { font-size: 14px; font-weight: 500; letter-spacing: -.02em; }
 .engineeringPair p { font-size: 12px; line-height: 1.9; color: var(--muted); margin-top: 8px; }
-.architecture { margin-top: 24px; overflow: hidden; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
-.parseRow { padding: 22px; border-bottom: 1px solid var(--border); }
-.parseRow p { font-size: 12px; line-height: 1.9; }
-.parseRow p + p { color: var(--muted); margin-top: 7px; }
-.localBoundary { margin: 20px; padding: 22px; border: 1px solid #bbb; border-radius: 8px; background: #f7f7f5; }
-.localHeading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 20px; }
-.localHeading > span { font-size: 10px; color: var(--muted); }
-.sources { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
-.diagramNode { padding: 16px; min-width: 0; border: 1px solid #d8d8d3; border-radius: 6px; background: var(--surface); }
-.diagramNode strong { display: block; font-size: 13px; font-weight: 500; letter-spacing: -.02em; }
-.diagramNode p { margin-top: 7px; font-size: 11px; line-height: 1.8; color: var(--muted); }
-.flowArrow { display: block; padding: 10px 0; text-align: center; font-size: 19px; color: #888; }
-.pipeline { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
-.pipeline .eyebrow { display: block; margin-bottom: 10px; font-size: 9px; }
-.outputs { border: 1px solid #444; border-radius: 6px; padding: 17px 20px; background: #202020; color: #fafafa; }
-.outputs strong { display: block; font-weight: 500; font-size: 14px; }
-.outputs p { margin-top: 7px; font-size: 11px; line-height: 1.9; color: #c1c1bc; }
-.external { padding: 0 22px 22px; color: var(--muted); font-size: 11px; line-height: 1.9; }
 .privacyList { display: grid; gap: 18px; margin-top: 28px; }
 .privacyList > div { display: grid; grid-template-columns: 140px minmax(0,1fr); gap: 20px; border-top: 1px solid var(--border); padding-top: 16px; }
 .privacyList dt { font-size: 13px; font-weight: 500; }
@@ -104,9 +86,6 @@
   .heroGrid { gap: 32px; grid-template-columns: 1fr 1.05fr; }
   .projectName { font-size: 60px; }
   .homeCard { gap: 36px; grid-template-columns: 1fr 1fr; }
-  .pipeline { grid-template-columns: 1fr; }
-  .pipeline .diagramNode { display: grid; grid-template-columns: 20px 1fr; gap: 0 12px; }
-  .pipeline .diagramNode .eyebrow { grid-row: span 2; margin: 0; }
 }
 @media (max-width: 767px) {
   .hero { padding-top: 24px; }
@@ -137,11 +116,6 @@
   .noCalls { padding: 10px 12px; }
   .noCalls strong { font-size: 32px; }
   .noCalls span { font-size: 8px; }
-  .localBoundary { margin: 14px; padding: 16px; }
-  .parseRow { padding: 20px; }
-  .sources { gap: 10px; }
-  .diagramNode { padding: 14px; }
-  .external { padding: 0 20px 20px; }
   .privacyList > div { grid-template-columns: 1fr; gap: 7px; }
   .highlights { gap: 26px 24px; }
   .highlights h3 { font-size: 17px; }
@@ -162,7 +136,6 @@
   .simulatorHeader { grid-template-columns: 1fr; }
   .noCalls { display: flex; align-items: center; gap: 12px; text-align: left; width: fit-content; }
   .noCalls span { margin-top: 0; font-size: 10px; }
-  .sources { grid-template-columns: 1fr; }
   .screenDots { display: none; }
 }
 

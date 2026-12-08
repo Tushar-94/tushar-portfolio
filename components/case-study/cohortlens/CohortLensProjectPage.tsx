@@ -9,6 +9,7 @@ import { cohortHighlights, cohortLens, cohortStack, cohortWorkflow } from "@/dat
 import { CohortArchitecture } from "./CohortArchitecture";
 import { CohortDemo } from "./CohortDemo";
 import styles from "./CohortLens.module.css";
+import architectureStyles from "./ResearchArchitecture.module.css";
 
 export function CohortLensProjectPage() {
   return <div className={styles.page}>
@@ -89,10 +90,13 @@ export function CohortLensProjectPage() {
           </div>
 
           <div id="architecture" className="scroll-mt-24">
-            <CaseStudySection number="04" title="Patient data stays local.">
+            <section className={architectureStyles.section} aria-labelledby="cohort-architecture-title">
+              <div className={architectureStyles.heading}><div><span className={architectureStyles.number}>04</span><h2 id="cohort-architecture-title">Patient data stays local.</h2></div><div>
               <p className={styles.lead}>Keep clinical retrieval and verification within hospital infrastructure.</p>
               <p className={styles.copy}>In the on-premise configuration, reports, laboratory data, and imaging metadata are indexed and screened locally. The FastAPI backend binds to the local machine by default; the What-If Simulator, evidence assembly, and exports run there too. Hospital connectors, model endpoints, and frontend hosting determine the actual deployment boundary.</p>
+              </div></div>
               <CohortArchitecture />
+              <div className={architectureStyles.notes}>
               <dl className={styles.privacyList}>
                 <div><dt>Clinical records & inference</dt><dd>HMAC-SHA256 pseudonyms, date shifts, payload minimization, and text scrubbing precede model input. Ollama defaults to localhost, but the code also supports remote MedGemma endpoints. Local inference requires a local or hospital-controlled endpoint. RIS and PACS addresses are configurable; demo defaults point to hosted hackathon systems.</dd></div>
                 <div><dt>Question parsing</dt><dd>The default criteria parser sends research-question text and follow-up criteria to n8n / OpenAI after a local identifier-pattern check. Setting <code>CRITERIA_SOURCE=local</code> uses Ollama instead. This text check reduces disclosure risk; it does not guarantee that all identifiers are detected.</dd></div>
@@ -101,7 +105,8 @@ export function CohortLensProjectPage() {
                 <div><dt>Telemetry & hosting</dt><dd>FastAPI disables access logging and tracing, metrics, and log telemetry. The frontend contains error-reporting hooks that can forward errors, stacks, and route context to Lovable when those hooks are present, including editor previews. Frontend hosting and error reporting must be considered when defining an on-premise deployment.</dd></div>
               </dl>
               <p className={styles.note}>This architecture supports privacy-aware deployment, not a blanket zero-cloud claim. Pseudonymized records remain personal data; clinical validation and regulatory compliance are not established by this prototype.</p>
-            </CaseStudySection>
+              </div>
+            </section>
           </div>
 
           <div id="engineering" className="scroll-mt-24">
